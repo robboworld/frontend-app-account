@@ -1,3 +1,4 @@
+// Modifications Copyright (C) 2026 Robbo. See NOTICE at repository root.
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
@@ -202,7 +203,8 @@ const EditableField = (props) => {
           <div className="form-group">
             <div className="d-flex align-items-start">
               <h6 aria-level="3">{label}</h6>
-              {isEditable ? (
+              {/* Robbo: an empty field already offers «+ Добавить …»; a second «Редактировать» did the same. */}
+              {isEditable && (displayedValue || !emptyLabel) ? (
                 <EditButton onClick={handleEdit} />
               ) : null}
             </div>

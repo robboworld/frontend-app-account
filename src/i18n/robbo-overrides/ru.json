@@ -1,5 +1,5 @@
 {
-  "account.page.title": "Учетная запись | {siteName}",
+  "account.page.title": "Учётная запись | {siteName}",
   "robbo.header.mainNav.myCourses": "Мои курсы",
   "robbo.header.mainNav.programs": "Программы",
   "robbo.header.mainNav.courseCatalog": "Каталог курсов",
@@ -12,7 +12,7 @@
   "robbo.header.user.menuDropdownAria": "Дополнительные параметры",
   "robbo.header.user.dashboard": "Панель управления",
   "robbo.header.user.profile": "Профиль",
-  "robbo.header.user.account": "Учетная запись",
+  "robbo.header.user.account": "Учётная запись",
   "robbo.account.customization.heading": "Настройка интерфейса",
   "robbo.account.customization.description": "Как выглядит шапка сайта. Настройки действуют во всех разделах и только для вашей учётной записи.",
   "robbo.account.customization.whatsNew.button.alt": "Шапка с кнопкой «Что нового» рядом с уведомлениями",
@@ -150,5 +150,21 @@
   "robbo.notifications.text.courseWeeklyReport": "Неделя в курсе <b>{courseName}</b>: пройдено тестов — {testsDone}, сдано заданий — {oraSubmitted}, ждут проверки — {waitingReview}, не заходили больше двух недель — {inactive}",
   "robbo.notifications.text.coursePublishedByCoauthor": "Новые изменения в курсе <b>{courseName}</b> от <b>{authorName}</b>",
   "robbo.notifications.text.courseImportExport": "{operation, select, import {Импорт} other {Экспорт}} курса <b>{courseName}</b> {result, select, succeeded {завершён} other {не удался}}",
-  "robbo.notifications.text.addedToCourseTeam": "Вас добавили в команду курса <b>{courseName}</b>"
+  "robbo.notifications.text.addedToCourseTeam": "Вас добавили в команду курса <b>{courseName}</b>",
+  "account.settings.field.country.empty": "Добавить страну",
+  "account.settings.field.dob.empty": "Добавить год рождения",
+  "account.settings.field.email.empty": "Добавить почтовый адрес",
+  "account.settings.field.full.name.empty": "Добавить имя",
+  "account.settings.field.language_proficiencies.options.empty": "Выбрать язык",
+  "account.settings.field.username.help.text": "Имя, под которым вас знают на {siteName}. Изменить его нельзя.",
+  "account.settings.section.account.information.description": "В этом разделе можно изменить основные настройки учётной записи.",
+  "account.settings.delete.account.header": "Удалить учётную запись",
+  "account.settings.delete.account.button": "Удалить учётную запись",
+  "account.settings.jump.nav.delete.account": "Удалить учётную запись",
+  "account.settings.delete.account.error.unable.to.delete": "Не удалось удалить учётную запись",
+  "account.settings.delete.account.modal.after.header": "Нам жаль, что вы уходите! Ваша учётная запись будет удалена в ближайшее время.",
+  "account.settings.delete.account.please.confirm": "подтвердите свою учётную запись",
+  "account.settings.delete.account.text.1": "Обратите внимание: удаление учётной записи и личных данных нельзя отменить. {siteName} не сможет восстановить вашу учётную запись или удалённые данные.",
+  "account.settings.delete.account.text.2": "После удаления учётной записи вы не сможете проходить с ней курсы на {siteName}.",
+  "account.settings.delete.account.text.3": "Вы также можете потерять доступ к подтверждённым сертификатам и другим документам об обучении. Сохраните их копии до удаления."
 }
