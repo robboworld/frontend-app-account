@@ -44,6 +44,8 @@ const messages = defineMessages({
       learnerGradeChanged {The course team changed my grade}
       learnerAddedToCourse {I was enrolled in a course}
       learnerEnrolled {A learner enrolled}
+      curatorQuestion {A learner asked the curator}
+      curatorAnswer {The curator answered my question}
       learnerUnenrolled {A learner left the course}
       learnerLowScore {Low score on a test}
       learnerMissedDeadline {A learner missed a deadline}

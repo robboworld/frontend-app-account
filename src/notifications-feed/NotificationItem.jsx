@@ -35,6 +35,8 @@ const TYPE_ICONS = {
   learner_grade_changed: Grading,
   learner_added_to_course: School,
   learner_enrolled: PersonAdd,
+  curator_question: Forum,
+  curator_answer: Forum,
   learner_unenrolled: PersonRemove,
   learner_low_score: TrendingDown,
   learner_missed_deadline: EventBusy,
