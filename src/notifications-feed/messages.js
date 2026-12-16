@@ -135,6 +135,8 @@ const messages = defineMessages({
       learner_grade_changed {Grade changed}
       learner_added_to_course {Enrollment}
       learner_enrolled {New learner}
+      curator_question {Question to the curator}
+      curator_answer {Curator answer}
       learner_unenrolled {A learner left}
       learner_low_score {Low score}
       learner_missed_deadline {Missed deadline}
@@ -282,6 +284,16 @@ const messages = defineMessages({
     id: 'robbo.notifications.text.learnerEnrolled',
     defaultMessage: 'New learner in the course: <b>{learnerName}</b>',
     description: 'Team: a learner enrolled',
+  },
+  curatorQuestion: {
+    id: 'robbo.notifications.text.curatorQuestion',
+    defaultMessage: '<b>{learnerName}</b> asked the curator: {question}',
+    description: 'Curators: a learner asked a question; question is the start of the message',
+  },
+  curatorAnswer: {
+    id: 'robbo.notifications.text.curatorAnswer',
+    defaultMessage: 'The curator answered your question in <b>{courseName}</b>',
+    description: 'Learner: a curator answered the question',
   },
   learnerUnenrolled: {
     id: 'robbo.notifications.text.learnerUnenrolled',
