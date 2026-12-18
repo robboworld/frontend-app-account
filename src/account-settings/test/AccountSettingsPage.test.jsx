@@ -11,11 +11,15 @@ import { IntlProvider, injectIntl } from '@edx/frontend-platform/i18n';
 
 import AccountSettingsPage from '../AccountSettingsPage';
 import mockData from './mockData';
+import { openForm, saveSettings, updateDraft } from '../data/actions';
+
+jest.mock('../robbo-customization/data', () => ({
+  loadWhatsNewPlacement: jest.fn().mockResolvedValue(null),
+}));
 
 const mockDispatch = jest.fn();
 jest.mock('@edx/frontend-platform/analytics', () => ({
   sendTrackingLogEvent: jest.fn(),
-  getCountryList: jest.fn(),
 }));
 
 jest.mock('react-redux', () => ({
@@ -38,6 +42,7 @@ const mockStore = configureStore(middlewares);
 describe('AccountSettingsPage', () => {
   let props = {};
   let store = {};
+  const { scrollIntoView } = HTMLElement.prototype;
   const appContext = { locale: 'en', authenticatedUser: { userId: 3, roles: [] } };
   const reduxWrapper = children => (
     <AppContext.Provider value={appContext}>
@@ -52,7 +57,11 @@ describe('AccountSettingsPage', () => {
   );
 
   beforeEach(() => {
-    store = mockStore(mockData);
+    // The editing fixture has no authenticated client for the independent notification APIs.
+    store = mockStore({
+      ...mockData,
+      notificationPreferences: { ...mockData.notificationPreferences, showPreferences: false },
+    });
     props = {
       loaded: true,
       siteLanguage: {},
@@ -77,25 +86,26 @@ describe('AccountSettingsPage', () => {
   afterEach(() => jest.clearAllMocks());
 
   beforeAll(() => {
+    HTMLElement.prototype.scrollIntoView = jest.fn();
     global.lightningjs = {
       require: jest.fn().mockImplementation((module, url) => ({ moduleName: module, url })),
     };
   });
 
   afterAll(() => {
+    HTMLElement.prototype.scrollIntoView = scrollIntoView;
     delete global.lightningjs;
   });
 
   it('renders AccountSettingsPage correctly with editing enabled', async () => {
     const { getByText, rerender, getByLabelText } = render(reduxWrapper(<IntlAccountSettingsPage {...props} />));
 
-    const workExperienceText = getByText('Work Experience');
-    const workExperienceEditButton = workExperienceText.parentElement.querySelector('button');
-
-    expect(workExperienceEditButton).toBeInTheDocument();
+    expect(getByText('Work Experience')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Add work experience' }));
+    expect(store.getActions()).toContainEqual(openForm('work_experience'));
 
     store = mockStore({
-      ...mockData,
+      ...store.getState(),
       accountSettings: {
         ...mockData.accountSettings,
         openFormId: 'work_experience',
@@ -108,9 +118,22 @@ describe('AccountSettingsPage', () => {
 
     const workExperienceSelect = getByLabelText('Work Experience');
 
-    // Use fireEvent.change to simulate changing the selected value
-    fireEvent.change(workExperienceSelect, { target: { value: '4' } });
+    fireEvent.click(workExperienceSelect);
+    fireEvent.click(screen.getByRole('button', { name: '4' }));
+    expect(workExperienceSelect).toHaveAttribute('aria-expanded', 'false');
 
-    fireEvent.click(submitButton);
+    expect(store.getActions()).toContainEqual(updateDraft('work_experience', '4'));
+
+    // redux-mock-store records actions without reducing them. Render the saved draft before submission.
+    const state = store.getState();
+    store = mockStore({
+      ...state,
+      accountSettings: { ...state.accountSettings, drafts: { work_experience: '4' } },
+    });
+    rerender(reduxWrapper(<IntlAccountSettingsPage {...props} />));
+    fireEvent.click(screen.getByText('Save'));
+    expect(store.getActions()).toContainEqual(saveSettings('work_experience', '4', {
+      extended_profile: [{ field_name: 'work_experience', field_value: '4' }],
+    }));
   });
 });

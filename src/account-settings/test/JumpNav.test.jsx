@@ -2,18 +2,18 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { IntlProvider, injectIntl } from '@edx/frontend-platform/i18n';
 import { AppProvider } from '@edx/frontend-platform/react';
-import { initializeMockApp, mergeConfig, setConfig } from '@edx/frontend-platform';
+import { initializeMockApp, mergeConfig } from '@edx/frontend-platform';
 
 import JumpNav from '../JumpNav';
 import configureStore from '../../data/configureStore';
 
+jest.mock('../robbo-customization/data', () => ({
+  loadWhatsNewPlacement: jest.fn().mockResolvedValue(null),
+}));
+
 const IntlJumpNav = injectIntl(JumpNav);
 
 describe('JumpNav', () => {
-  mergeConfig({
-    ENABLE_ACCOUNT_DELETION: true,
-  });
-
   let props = {};
   let store;
 
@@ -38,7 +38,7 @@ describe('JumpNav', () => {
   });
 
   it('should not render delete account link', async () => {
-    setConfig({
+    mergeConfig({
       ENABLE_ACCOUNT_DELETION: false,
     });
 
@@ -54,7 +54,7 @@ describe('JumpNav', () => {
   });
 
   it('should render delete account link', async () => {
-    setConfig({
+    mergeConfig({
       ENABLE_ACCOUNT_DELETION: true,
     });
 
