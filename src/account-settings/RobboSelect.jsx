@@ -237,6 +237,8 @@ const RobboSelect = ({
   };
 
   const optionIdPrefix = id || name || 'robbo-select';
+  // The same time zone can appear in both the country group and the full list.
+  let optionGroup = '';
   let selectableIndex = -1;
 
   return (
@@ -259,12 +261,14 @@ const RobboSelect = ({
         onClick={handleToggle}
         onKeyDown={handleKeyDown}
         disabled={disabled || readOnly}
+        role="combobox"
+        aria-controls={open ? `${optionIdPrefix}-listbox` : undefined}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-invalid={isInvalid || undefined}
         aria-activedescendant={
           open && selectableOptions[highlightedIndex]
-            ? `${optionIdPrefix}-option-${selectableOptions[highlightedIndex].value}`
+            ? `${optionIdPrefix}-option-${highlightedIndex}`
             : undefined
         }
       >
@@ -278,12 +282,13 @@ const RobboSelect = ({
         <Icon className="robbo-select__arrow" src={ExpandMore} />
       </button>
       {open && (
-        <ul className="robbo-select__menu" role="listbox" aria-labelledby={id}>
-          {menuItems.map((item, index) => {
+        <ul id={`${optionIdPrefix}-listbox`} className="robbo-select__menu" role="listbox" aria-labelledby={id}>
+          {menuItems.map((item) => {
             if (item.type === 'group') {
+              optionGroup = item.label;
               return (
                 <li
-                  key={`group-${item.label}-${index}`}
+                  key={`group-${item.label}`}
                   className="robbo-select__group"
                   role="presentation"
                 >
@@ -295,7 +300,7 @@ const RobboSelect = ({
             if (item.disabled) {
               return (
                 <li
-                  key={`disabled-${item.value}-${index}`}
+                  key={`disabled-${optionGroup}-${item.value}`}
                   className="robbo-select__option robbo-select__option--disabled"
                   role="presentation"
                 >
@@ -311,8 +316,8 @@ const RobboSelect = ({
 
             return (
               <li
-                key={`${item.value}-${index}`}
-                id={`${optionIdPrefix}-option-${item.value}`}
+                key={`option-${optionGroup}-${item.value}`}
+                id={`${optionIdPrefix}-option-${currentSelectableIndex}`}
                 ref={(element) => {
                   optionRefs.current[currentSelectableIndex] = element;
                 }}

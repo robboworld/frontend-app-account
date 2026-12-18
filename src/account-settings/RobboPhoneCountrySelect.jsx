@@ -43,6 +43,7 @@ const RobboPhoneCountrySelect = ({
   className,
   ...rest
 }) => {
+  const listboxId = React.useId();
   const [open, setOpen] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(0);
   const containerRef = useRef(null);
@@ -248,11 +249,13 @@ const RobboPhoneCountrySelect = ({
         onFocus={onFocus}
         onKeyDown={handleKeyDown}
         disabled={disabled || readOnly}
+        role="combobox"
+        aria-controls={open ? listboxId : undefined}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-activedescendant={
           open && selectableOptions[highlightedIndex]
-            ? `robbo-phone-country-option-${selectableOptions[highlightedIndex].value || 'ZZ'}`
+            ? `${listboxId}-option-${selectableOptions[highlightedIndex].value || 'ZZ'}`
             : undefined
         }
         {...rest}
@@ -263,7 +266,7 @@ const RobboPhoneCountrySelect = ({
         <Icon className="robbo-phone-country__arrow" src={ExpandMore} />
       </button>
       {open && (
-        <ul className="robbo-phone-country__menu" role="listbox">
+        <ul id={listboxId} className="robbo-phone-country__menu" role="listbox">
           {selectableOptions.map((option, index) => {
             const optionValue = option.value || 'ZZ';
             const isSelected = value ? option.value === value : !option.value;
@@ -271,7 +274,7 @@ const RobboPhoneCountrySelect = ({
             return (
               <li
                 key={optionValue}
-                id={`robbo-phone-country-option-${optionValue}`}
+                id={`${listboxId}-option-${optionValue}`}
                 ref={(element) => {
                   optionRefs.current[index] = element;
                 }}
