@@ -100,6 +100,7 @@ const RobboCustomization = ({ sectionRef }) => {
           {OPTIONS.map((option) => (
             <label
               key={option.value}
+              htmlFor={`robbo-whats-new-${option.value}`}
               className={`robbo-customization__option${placement === option.value ? ' is-selected' : ''}`}
             >
               <span className="robbo-customization__preview">
@@ -108,6 +109,7 @@ const RobboCustomization = ({ sectionRef }) => {
               <span className="robbo-customization__choice">
                 <input
                   type="radio"
+                  id={`robbo-whats-new-${option.value}`}
                   name="robbo-whats-new-placement"
                   value={option.value}
                   checked={placement === option.value}

@@ -25,7 +25,7 @@ import { RobboFooter, RobboHeader } from './robbo-layout';
 import './index.scss';
 import Head from './head/Head';
 
-// Tutor serves this app at PUBLIC_PATH `/account/`. `/account` (no slash) does not match basename — React renders nothing.
+// Tutor serves the app at `/account/`. The router basename requires the trailing slash.
 if (typeof window !== 'undefined' && window.location.pathname === '/account') {
   window.location.replace(`${window.location.origin}/account/${window.location.search}${window.location.hash}`);
 }
@@ -57,7 +57,7 @@ const initYandexMetrika = () => {
       document.head.appendChild(scriptEl);
     }
   }
-  window.ym = window.ym || function ymShim() { (window.ym.a = window.ym.a || []).push(arguments); };
+  window.ym = window.ym || function ymShim(...args) { (window.ym.a = window.ym.a || []).push(args); };
   window.ym.l = 1 * new Date();
   window.ym(counterId, 'init', {
     ssr: true,
